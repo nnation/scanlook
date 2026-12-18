@@ -23,7 +23,7 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
       - run: npm run build && cp dist/index.html ScanLook.html
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: ScanLook.html
           generate_release_notes: true
