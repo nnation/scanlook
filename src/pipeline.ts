@@ -23,7 +23,7 @@ export async function loadPdf(bytes: Uint8Array): Promise<PdfDocumentProxy> {
   ensureWorker();
   try {
     // pdf.js transfers the buffer, so give it a copy.
-    return await pdfjs.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    return await pdfjs.getDocument({ data: bytes.slice() }).promise;
   } catch (e) {
     const name = (e as { name?: string }).name;
     if (name === 'PasswordException') throw new Error('This PDF is password protected. Remove the password first.');
@@ -48,7 +48,7 @@ export async function renderPage(pdf: PdfDocumentProxy, index: number, scale: nu
   const [c, ctx] = makeCanvas(Math.round(vp.width), Math.round(vp.height));
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, c.width, c.height);
-  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  await page.render({ canvas: c, canvasContext: ctx, viewport: vp }).promise;
   page.cleanup();
   return c;
 }
@@ -136,6 +136,6 @@ export async function convertPdf(bytes: Uint8Array, opts: ConvertOptions): Promi
     }
     return await assemblePdf(pages, opts.meta, s.seed);
   } finally {
-    await pdf.destroy();
+    await pdf.loadingTask.destroy();
   }
 }

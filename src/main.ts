@@ -155,7 +155,7 @@ async function openFile(file: File): Promise<void> {
     setStatus('Opening PDF…');
     const bytes = new Uint8Array(await file.arrayBuffer());
     const pdf = await loadPdf(bytes);
-    await state.pdf?.destroy();
+    await state.pdf?.loadingTask.destroy();
     Object.assign(state, { fileBytes: bytes, fileName: file.name, pdf, pageIndex: 0, placements: [], selected: -1 });
     $('file-info').textContent = `${file.name} · ${pdf.numPages} page${pdf.numPages === 1 ? '' : 's'} · ${(file.size / 1024).toFixed(0)} KB`;
     $('drop-text').textContent = 'Choose a different PDF';
