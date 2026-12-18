@@ -1,0 +1,24 @@
+{
+  "$comment": "ScanLook settings. See CONFIG.md. Rebuild (npm run build) after editing.",
+  "creatorName": "Nate",
+  "welcome": { "enabled": true },
+  "support": {
+    "enabled": true,
+    "askEveryNConversions": 1,
+    "paypal": {
+      "enabled": true,
+      "paypalMeUsername": "",
+      "donateUrl": "",
+      "suggestedAmounts": [3, 5, 10],
+      "currency": "USD"
+    },
+    "ads": {
+      "enabled": false,
+      "provider": "video",
+      "videoUrl": "",
+      "adsenseClient": "",
+      "adsenseSlot": "",
+      "minWatchSeconds": 15
+    }
+  }
+}

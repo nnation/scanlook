@@ -1,0 +1,10 @@
+{
+  "creatorName": "Test Maker",
+  "welcome": { "enabled": true },
+  "support": {
+    "enabled": true,
+    "askEveryNConversions": 1,
+    "paypal": { "enabled": true, "paypalMeUsername": "TestMaker", "suggestedAmounts": [3, 5, 10], "currency": "USD" },
+    "ads": { "enabled": true, "provider": "video", "videoUrl": "https://example.com/ad", "minWatchSeconds": 2 }
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScanLook · Print, sign and scan any PDF</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">▤</span> ScanLook</div>
+    <div class="tag">Make a PDF look printed, signed and scanned. Everything runs in your browser, nothing is uploaded.</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="card">
+        <h2><span class="num">1</span> Choose a PDF</h2>
+        <label id="drop" class="drop" for="file">
+          <input id="file" type="file" accept="application/pdf,.pdf" data-testid="file-input" />
+          <span id="drop-text">Drop a PDF here or click to browse</span>
+        </label>
+        <p id="file-info" class="muted" data-testid="file-info"></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span> Sign it <span class="muted small">(optional)</span></h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="draw" role="tab" type="button">Draw</button>
+          <button class="tab" data-tab="upload" role="tab" type="button">Upload image</button>
+        </div>
+        <div id="tab-draw" class="tabpane">
+          <canvas id="pad" class="pad" width="900" height="300" data-testid="signature-pad"></canvas>
+          <div class="row">
+            <button id="pad-clear" type="button" class="ghost">Clear</button>
+            <button id="pad-use" type="button" data-testid="use-drawing">Use this signature</button>
+          </div>
+        </div>
+        <div id="tab-upload" class="tabpane hidden">
+          <input id="sig-file" type="file" accept="image/*" data-testid="signature-file" />
+          <p class="muted small">A photo of your signature on white paper works best.</p>
+        </div>
+        <div class="row">
+          <label>Ink
+            <select id="ink">
+              <option value="blue">Blue pen</option>
+              <option value="black">Black pen</option>
+            </select>
+          </label>
+          <div id="sig-thumb" class="sig-thumb" data-testid="signature-thumb"></div>
+        </div>
+        <p class="muted small">Then click on the page preview to place the signature. Drag a placed signature to move it.</p>
+        <ul id="placements" class="placements" data-testid="placements"></ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span> Scan look</h2>
+        <div class="row">
+          <label>Preset
+            <select id="preset" data-testid="preset">
+              <option value="light">Clean office scan</option>
+              <option value="normal" selected>Typical scan</option>
+              <option value="heavy">Old, tired scanner</option>
+            </select>
+          </label>
+          <label>Colour
+            <select id="colorMode" data-testid="color-mode">
+              <option value="grayscale">Grayscale</option>
+              <option value="color">Colour</option>
+              <option value="bw">Black and white</option>
+            </select>
+          </label>
+          <label>Resolution
+            <select id="dpi">
+              <option value="150">150 dpi</option>
+              <option value="200">200 dpi</option>
+              <option value="300">300 dpi</option>
+            </select>
+          </label>
+        </div>
+        <div id="sliders" class="sliders"></div>
+        <div class="row">
+          <label>Seed <input id="seed" type="number" min="0" step="1" /></label>
+          <button id="reseed" type="button" class="ghost" title="New random variation">Shuffle</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span> Scanner details</h2>
+        <label>Scanner profile
+          <select id="profile" data-testid="profile"></select>
+        </label>
+        <div class="grid2">
+          <label>Creator (device) <input id="m-creator" data-testid="meta-creator" /></label>
+          <label>Producer <input id="m-producer" data-testid="meta-producer" /></label>
+          <label>Title <input id="m-title" placeholder="blank, or e.g. Scan {YYYY}-{MM}-{DD}" /></label>
+          <label>Author <input id="m-author" /></label>
+          <label>Subject <input id="m-subject" /></label>
+          <label>Keywords <input id="m-keywords" placeholder="comma separated" /></label>
+          <label>Scan date and time <input id="m-date" type="datetime-local" step="1" data-testid="meta-date" /></label>
+          <label>File name <input id="m-file" data-testid="meta-file" /></label>
+        </div>
+        <div class="row">
+          <button id="m-now" type="button" class="ghost">Use current time</button>
+          <button id="save-defaults" type="button" class="ghost" data-testid="save-defaults">Save as my defaults</button>
+          <button id="reset-defaults" type="button" class="ghost">Reset defaults</button>
+        </div>
+        <p class="muted small">Tokens: {YYYY} {MM} {DD} {hh} {mm} {ss} {n}. The modification date is set to the scan date.</p>
+      </section>
+
+      <section class="card sticky">
+        <button id="convert" class="primary" type="button" disabled data-testid="convert">Create scanned PDF</button>
+        <progress id="progress" value="0" max="1" class="hidden"></progress>
+        <p id="status" class="muted" role="status" data-testid="status"></p>
+        <a id="download" class="hidden" data-testid="download">Download again</a>
+      </section>
+    </aside>
+
+    <section class="preview">
+      <div class="preview-bar">
+        <button id="prev" type="button" class="ghost" aria-label="Previous page">‹</button>
+        <span id="page-label" data-testid="page-label">No file</span>
+        <button id="next" type="button" class="ghost" aria-label="Next page">›</button>
+        <div class="seg">
+          <button id="view-original" class="seg-btn active" type="button">Place signature</button>
+          <button id="view-scanned" class="seg-btn" type="button" data-testid="view-scanned">Scanned preview</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <div id="page-wrap" class="page-wrap" data-testid="page-wrap">
+          <canvas id="page-canvas"></canvas>
+        </div>
+        <p id="empty" class="empty">Your page preview will appear here.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

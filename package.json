@@ -1,0 +1,31 @@
+{
+  "name": "scanlook",
+  "version": "1.0.0",
+  "description": "Make a PDF look printed, signed and scanned. Runs fully in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "build:test": "SCANLOOK_CONFIG=tests/fixtures/test.config.json SCANLOOK_OUT=dist-test vite build",
+    "test:e2e": "npm run build:test && playwright test",
+    "check": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
